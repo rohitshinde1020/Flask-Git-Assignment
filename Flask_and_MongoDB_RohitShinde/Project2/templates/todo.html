@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,7 +36,8 @@
             margin-bottom: 8px;
         }
 
-        input, textarea {
+        input,
+        textarea {
             width: 100%;
             padding: 12px;
             border: 1px solid #ccc;
@@ -64,27 +66,22 @@
 
             <label for="itemName">Item Name</label>
 
-            <input
-                type="text"
-                id="itemName"
-                name="itemName"
-                required
-            >
+            <input type="text" id="itemName" name="itemName" required>
 
             <label for="itemDescription">
                 Item Description
             </label>
 
-            <textarea
-                id="itemDescription"
-                name="itemDescription"
-                rows="4"
-                required
-            ></textarea>
+            <textarea id="itemDescription" name="itemDescription" rows="4" required></textarea>
+
+            <label for="itemId">Item ID</label>
+
+            <input type="text" id="itemId" name="itemId" required>
 
             <button type="submit">Submit Item</button>
 
         </form>
     </div>
 </body>
+
 </html>

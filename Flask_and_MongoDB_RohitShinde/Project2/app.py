@@ -11,6 +11,7 @@ client = pymongo.MongoClient(os.getenv("MONGO_URL"))
 
 db = client["mydatabase"]
 users = db["mycollection"]
+todos = db["todos"]
 
 
 @app.route('/')
@@ -21,6 +22,30 @@ def index():
 def todo():
     return render_template('todo.html')
 
+
+@app.route('/submittodoitem', methods=['POST'])
+def submit_todo_item():
+
+    item_name = request.form.get('itemName', '').strip()
+    item_description = request.form.get('itemDescription', '').strip()
+
+    if not item_name or not item_description:
+        return {"error": "All fields are required"}, 400
+
+    todo_data = {"itemName": item_name,"itemDescription": item_description}
+
+    try:
+        todos.insert_one(todo_data)
+
+        return {
+            "message": "Todo item added successfully"
+        }, 201
+
+    except pymongo.errors.PyMongoError:
+        app.logger.exception("Failed to insert todo item")
+        return {
+            "error": "Failed to add todo item"
+        }, 500
 
 @app.route('/submit', methods=['POST'])
 def submit():
